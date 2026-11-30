@@ -75,6 +75,12 @@ class Clerk_Basket {
 			global $current_user;
 			global $woocommerce;
 
+			// WooCommerce only loads the cart on requests it treats as front-end,
+			// so it can be null here (e.g. any URL containing "wp-json/").
+			if ( empty( $woocommerce ) || empty( $woocommerce->cart ) ) {
+				return $url;
+			}
+
 			$items = $woocommerce->cart->get_cart();
 			$email = (string) $current_user->user_email;
 
